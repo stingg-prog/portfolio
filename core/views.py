@@ -6,6 +6,10 @@ from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import ensure_csrf_cookie
 from .models import PortfolioProfile, ResumeUpload, Project, Certification, TimelineItem, ContactMessage
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 def portfolio_view(request):
     """Renders the main single-page recruiter portfolio website"""
     projects = Project.objects.all()
@@ -77,8 +81,10 @@ def contact_form_view(request):
             'status': 'success',
             'message': 'Message sent successfully.'
         })
-    except Exception as e:
+    except Exception:
+        logger.exception("Contact form submission failed")
+
         return JsonResponse({
-            'status': 'error',
-            'message': 'Failed to send message. Please try again.'
+            "status": "error",
+            "message": "Something went wrong on our end. Please try again later.",
         }, status=500)
