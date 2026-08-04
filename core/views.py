@@ -16,7 +16,20 @@ def portfolio_view(request):
     certifications = Certification.objects.all()
     timeline_items = TimelineItem.objects.all()
     portfolio_profile = PortfolioProfile.objects.first()
-    resume_upload = ResumeUpload.objects.filter(is_active=True, resume_file__isnull=False).first()
+    resume_upload = (
+        ResumeUpload.objects
+        .filter(is_active=True)
+        .exclude(resume_file="")
+        .order_by("-id")
+        .first()
+    )
+    if resume_upload is None:
+        latest = ResumeUpload.objects.exclude(resume_file="").order_by("-id").first()
+        if latest:
+            ResumeUpload.objects.exclude(pk=latest.pk).update(is_active=False)
+            latest.is_active = True
+            latest.save(update_fields=["is_active"])
+            resume_upload = latest
     profile_image_url = static('assets/profile.png')
 
     if portfolio_profile and portfolio_profile.profile_image:

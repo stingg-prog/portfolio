@@ -941,15 +941,15 @@
       <div class="glass-panel resume-card reveal">
         <h2 class="resume-title">Recruitment Assets</h2>
         <p class="resume-desc">
-          {% if resume_upload %}
+          {% if resume_upload and resume_upload.resume_file %}
             {{ resume_upload.description }}
           {% else %}
             Download Syamraj R's complete curriculum resume detailing CEH certifications, Advanced Diploma specifications, and full Django capabilities.
           {% endif %}
         </p>
         <div class="btn-group" style="justify-content: center;">
-          {% if resume_upload %}
-          <a href="{{ resume_upload.resume_file.url }}" class="btn btn-primary btn-magnetic" download>
+          {% if resume_upload and resume_upload.resume_file %}
+          <a href="{{ resume_upload.resume_file.url }}" download class="btn btn-primary btn-magnetic">
             Download {{ resume_upload.title }}
             <svg class="magnetic-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
