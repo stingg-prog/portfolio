@@ -388,6 +388,7 @@ function initMobileNav() {
   // Smooth scroll links alignment
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
+      if (this.hasAttribute('download') || this.getAttribute('aria-disabled') === 'true') return;
       const targetId = this.getAttribute('href');
       if (targetId === '#') return;
       
