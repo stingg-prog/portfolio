@@ -2,5 +2,5 @@ services:
   - type: web
     name: portfolio
     env: python
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: gunicorn portfolio_project.wsgi --bind 0.0.0.0:$PORT
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py create_admin && python manage.py collectstatic --noinput
+    startCommand: gunicorn portfolio_project.wsgi:application
