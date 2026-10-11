@@ -7,3 +7,6 @@ __pycache__/
 venv/
 staticfiles/
 .venv/
+*.sqlite3
+*.sqlite3-*
+*.db

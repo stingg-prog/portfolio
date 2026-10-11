@@ -22,17 +22,21 @@ def seed():
     print("Database Migrations completed successfully.")
 
     print("\nStep 2: Creating Admin Superuser Accounts...")
-    if not User.objects.filter(username='admin').exists():
-        User.objects.create_superuser(
-            username='admin',
-            email='syamrajalpy334@gmail.com',
-            password=""
-        )
-        print("Superuser created successfully!")
-        print("  - Username: admin")
-        print("")
+    admin_username = os.environ.get("DJANGO_ADMIN_USERNAME", "admin")
+    admin_email = os.environ.get("DJANGO_ADMIN_EMAIL", "")
+    admin_password = os.environ.get("DJANGO_ADMIN_PASSWORD")
+    if not User.objects.filter(username=admin_username).exists():
+        if admin_password:
+            User.objects.create_superuser(
+                username=admin_username,
+                email=admin_email,
+                password=admin_password,
+            )
+            print("Created the superuser.")
+        else:
+            print("Skipped superuser creation; set DJANGO_ADMIN_PASSWORD.")
     else:
-        print("Superuser 'admin' already exists.")
+        print("The superuser already exists.")
 
     print("\nStep 3: Seeding Portfolio Projects...")
     Project.objects.all().delete()
