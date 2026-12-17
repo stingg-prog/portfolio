@@ -1,4 +1,7 @@
 from django.shortcuts import render
+from django.conf import settings
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from django.templatetags.static import static
 from django.core.mail import send_mail
@@ -47,57 +50,62 @@ def portfolio_view(request):
 
 @require_POST
 def contact_form_view(request):
-    """Processes contact queries asynchronously via secure AJAX"""
+    """Validate, store, and notify the owner about a portfolio enquiry."""
     name = request.POST.get('name', '').strip()
     email = request.POST.get('email', '').strip()
     subject = request.POST.get('subject', '').strip()
     message = request.POST.get('message', '').strip()
-    
-    # Server-side validation
+
     if not all([name, email, subject, message]):
         return JsonResponse({
             'status': 'error',
-            'message': 'All form fields are strictly required.'
+            'message': 'Please complete all fields.',
         }, status=400)
-        
-    if '@' not in email:
+
+    if len(name) > 200 or len(subject) > 300 or len(message) > 10000:
         return JsonResponse({
             'status': 'error',
-            'message': 'Please supply a structurally valid email address.'
+            'message': 'One or more fields are too long.',
         }, status=400)
-        
-    try:
-        # Commit direct recruiter record to SQLite database
-        ContactMessage.objects.create(
-            name=name,
-            email=email,
-            subject=subject,
-            message=message
-        )
 
-        # Send email notification to Syamraj
-        email_subject = f'Portfolio Contact: {subject}'
-        email_message = (
-            f'Name: {name}\n'
-            f'Email: {email}\n\n'
-            f'Message:\n{message}'
-        )
-        send_mail(
+    try:
+        validate_email(email)
+    except ValidationError:
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Please enter a valid email address.',
+        }, status=400)
+
+    # Save first: an SMTP outage must not discard a recruiter's enquiry.
+    contact = ContactMessage.objects.create(
+        name=name,
+        email=email,
+        subject=subject,
+        message=message,
+    )
+
+    email_subject = f'Portfolio Contact: {subject}'
+    email_message = (
+        f'Name: {name}\\n'
+        f'Email: {email}\\n'
+        f'Message ID: {contact.pk}\\n\\n'
+        f'Message:\\n{message}'
+    )
+    try:
+        sent = send_mail(
             email_subject,
             email_message,
-            email,
-            ['syamrajalpy334@gmail.com'],
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.CONTACT_EMAIL],
             fail_silently=False,
         )
-
-        return JsonResponse({
-            'status': 'success',
-            'message': 'Message sent successfully.'
-        })
+        if not sent:
+            logger.warning("Portfolio enquiry %s saved, but notification email was not sent.", contact.pk)
     except Exception:
-        logger.exception("Contact form submission failed")
+        # The enquiry is safely stored in Django admin even when SMTP is unavailable.
+        logger.exception("Portfolio enquiry %s saved, but notification email failed.", contact.pk)
 
-        return JsonResponse({
-            "status": "error",
-            "message": "Something went wrong on our end. Please try again later.",
-        }, status=500)
+    return JsonResponse({
+        'status': 'success',
+        'message': 'Thanks! Your message has been received.',
+    })

@@ -13,16 +13,16 @@
   
   <!-- Open Graph / LinkedIn / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://syafra.com">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">\n  <meta name="robots" content="index,follow">\n  <meta property="og:url" content="{{ request.build_absolute_uri }}">
   <meta property="og:title" content="SYAMRAJ R | Python Fullstack Developer & Ecommerce Entrepreneur">
   <meta property="og:description" content="Explore the portfolio of Syamraj R. Specialist in building robust, production-ready Django fullstack architectures and real-world ecommerce automations.">
-  <meta property="og:image" content="{{ profile_image_url }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile_image_url }}">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SYAMRAJ R | Python Fullstack Developer & Ecommerce Entrepreneur">
   <meta name="twitter:description" content="Portfolio of Syamraj R, developer of the live SYAFRA online platform. Core focus on Django, security operations, and Postgres.">
-  <meta name="twitter:image" content="{{ profile_image_url }}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile_image_url }}">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="{% static 'style.css' %}">
