@@ -2,11 +2,25 @@ services:
   - type: web
     name: portfolio
     env: python
-    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py create_admin && python manage.py collectstatic --noinput
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py create_admin && python manage.py seed_portfolio && python manage.py collectstatic --noinput
     startCommand: gunicorn portfolio_project.wsgi:application
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      - key: REQUIRE_EXTERNAL_STORAGE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: AWS_S3_ENDPOINT_URL
+        sync: false
+      - key: AWS_S3_REGION_NAME
+        value: us-east-2
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
       - key: DJANGO_ADMIN_PASSWORD
         sync: false
       - key: DJANGO_ADMIN_EMAIL
