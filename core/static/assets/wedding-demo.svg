@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Wedding invitation demo project</title>
+  <desc id="desc">An illustrated invitation card with floral details on a warm cream background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e9df"/><stop offset="1" stop-color="#e8d7e4"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#f9f2eb"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <circle cx="160" cy="115" r="115" fill="#fff" opacity=".16"/>
+  <circle cx="1030" cy="580" r="190" fill="#d09cae" opacity=".14"/>
+  <rect x="300" y="82" width="600" height="536" rx="20" fill="#957286" opacity=".25"/>
+  <rect x="280" y="62" width="600" height="536" rx="20" fill="url(#card)" stroke="#b68c9c" stroke-width="3"/>
+  <path d="M338 133c46-55 90-46 114-13-34-9-53 7-61 34 30-13 57 5 60 35-37-7-58 5-68 37-23-33-43-62-45-93Zm490 0c-46-55-90-46-114-13 34-9 53 7 61 34-30-13-57 5-60 35 37-7 58 5 68 37 23-33 43-62 45-93Z" fill="#b97c92" opacity=".8"/>
+  <text x="580" y="246" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="8" fill="#8e6678">YOU ARE INVITED</text>
+  <text x="580" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="68" fill="#5e4654">Wedding Day</text>
+  <path d="M420 370h320" stroke="#c393a5" stroke-width="2"/>
+  <text x="580" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="4" fill="#775969">A DIGITAL INVITATION DEMO</text>
+  <text x="580" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#937b88">DESIGNED AND BUILT BY SYAMRAJ</text>
+</svg>
