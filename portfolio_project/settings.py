@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/stable/ref/settings/
 """
 
 import os
+import dj_database_url
+from botocore.config import Config
 from django.core.exceptions import ImproperlyConfigured
 from pathlib import Path
 
@@ -45,6 +47,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'storages',
     
     # Core Portfolio App
     'core.apps.CoreConfig',
@@ -90,14 +93,18 @@ WSGI_APPLICATION = 'portfolio_project.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/stable/ref/settings/#databases
 
+DATABASE_URL = os.environ.get("DATABASE_URL")
+REQUIRE_EXTERNAL_STORAGE = os.environ.get("REQUIRE_EXTERNAL_STORAGE", "false").lower() == "true"
+
+if REQUIRE_EXTERNAL_STORAGE and not DATABASE_URL:
+    raise ImproperlyConfigured("Set DATABASE_URL to the persistent PostgreSQL database.")
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        'OPTIONS': {
-            'timeout': 30,
-        },
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -148,6 +155,50 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+S3_REQUIRED_SETTINGS = (
+    "AWS_STORAGE_BUCKET_NAME",
+    "AWS_S3_ENDPOINT_URL",
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+)
+USE_EXTERNAL_MEDIA = all(os.environ.get(name) for name in S3_REQUIRED_SETTINGS)
+
+if REQUIRE_EXTERNAL_STORAGE and not USE_EXTERNAL_MEDIA:
+    raise ImproperlyConfigured(
+        "Set Neon Object Storage bucket, endpoint, access key, and secret key."
+    )
+
+if USE_EXTERNAL_MEDIA:
+    DEFAULT_STORAGE = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": os.environ["AWS_STORAGE_BUCKET_NAME"],
+            "endpoint_url": os.environ["AWS_S3_ENDPOINT_URL"],
+            "region_name": os.environ.get("AWS_S3_REGION_NAME", "us-east-2"),
+            "access_key": os.environ["AWS_ACCESS_KEY_ID"],
+            "secret_key": os.environ["AWS_SECRET_ACCESS_KEY"],
+            "querystring_auth": True,
+            "querystring_expire": 3600,
+            "file_overwrite": False,
+            "client_config": Config(
+                s3={"addressing_style": "path"},
+                signature_version="s3v4",
+                request_checksum_calculation="when_required",
+            ),
+        },
+    }
+else:
+    DEFAULT_STORAGE = {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    }
+
+STORAGES = {
+    "default": DEFAULT_STORAGE,
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
