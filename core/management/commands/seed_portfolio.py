@@ -19,7 +19,7 @@ PROJECTS = [
     {
         "title": "Wedding Invitation Website — Demo",
         "description": (
-            "A personal demo website created to showcase a digital wedding invitation."
+            "A personal demo website for a digital wedding invitation."
         ),
         "live_url": "https://wedding-invitation-drab-seven.vercel.app/#home",
         "image": "assets/wedding-demo.svg",
@@ -44,7 +44,7 @@ CERTIFICATIONS = [
         "title": "Certified Ethical Hacker (CEH)",
         "issuer": "EC-Council",
         "badge_icon": "🛡️",
-        "description": "Ethical hacking certification listed in the portfolio history.",
+        "description": "Certified Ethical Hacker (CEH) credential.",
         "order": 1,
     },
 ]
