@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Client website project</title>
+  <desc id="desc">A clean website layout illustration representing a completed client website.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101823"/><stop offset="1" stop-color="#26394b"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7fa"/><stop offset="1" stop-color="#dce6ed"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <circle cx="1020" cy="110" r="220" fill="#82b3c9" opacity=".1"/>
+  <rect x="130" y="110" width="940" height="480" rx="20" fill="#0a0f15" stroke="#688399" stroke-width="3"/>
+  <path d="M150 130h900v48H150z" fill="#243240"/>
+  <circle cx="180" cy="154" r="7" fill="#d27e7e"/><circle cx="207" cy="154" r="7" fill="#d7b572"/><circle cx="234" cy="154" r="7" fill="#7cb88d"/>
+  <rect x="180" y="212" width="840" height="344" rx="8" fill="url(#panel)"/>
+  <rect x="220" y="245" width="510" height="20" rx="10" fill="#31485a"/>
+  <rect x="220" y="285" width="390" height="11" rx="5" fill="#8da1ae"/>
+  <rect x="220" y="306" width="430" height="11" rx="5" fill="#b1bec6"/>
+  <rect x="220" y="348" width="135" height="42" rx="21" fill="#34768c"/>
+  <rect x="220" y="425" width="225" height="90" rx="8" fill="#d4e0e6"/>
+  <rect x="460" y="425" width="225" height="90" rx="8" fill="#c4d4dd"/>
+  <rect x="790" y="240" width="190" height="270" rx="10" fill="#b7cbd5"/>
+  <path d="M810 467l58-72 43 49 31-36 38 59H810Z" fill="#638797"/>
+  <circle cx="916" cy="318" r="32" fill="#eaf0f3"/>
+  <text x="600" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="6" fill="#b8ccd7">CLIENT WEBSITE PROJECT</text>
+</svg>
