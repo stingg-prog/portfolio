@@ -8,8 +8,7 @@ PROJECTS = [
         "title": "SYAFRA — Fashion E-commerce Platform",
         "description": (
             "A live vintage-clothing ecommerce platform built and operated by Syamraj. "
-            "The portfolio describes Django-backed checkout and stock handling, payment "
-            "webhooks, and order email notifications."
+            "Features stock-aware checkout, payment webhook handling, and automated order notifications."
         ),
         "live_url": "https://syafra.com",
         "image": "assets/syafra.png",
@@ -54,8 +53,7 @@ TIMELINE = [
         "period": "6-month training",
         "title": "Python Full Stack Web Development",
         "description": (
-            "Six-month full-stack web development training, as listed in the portfolio "
-            "history. No dates or training provider were recorded."
+            "Six-month training in Python-based full-stack web development."
         ),
         "order": 1,
     },
@@ -63,8 +61,7 @@ TIMELINE = [
         "period": "Education",
         "title": "Advanced Diploma in Cyber Defence",
         "description": (
-            "Advanced Diploma in Cyber Defence listed in the portfolio history. "
-            "No completion date was recorded."
+            "Advanced Diploma studies in Cyber Defence."
         ),
         "order": 2,
     },
